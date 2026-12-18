@@ -1,5 +1,13 @@
 # История изменений
 
+## 0.20.50 (2026-12-18)
+
+- Removed the per-request SQLite write and global writer serialization from HA Ingress and local authentication; permissions still come from the database on every request.
+- Read-only journal-related requests, passes, applications, and UI preferences no longer wait for the global SQLite writer lock.
+- Journal initially loads 30 events rather than 200; older history remains available by search or Show More.
+- Only near-viewport images are loaded, at most two at a time, reducing browser connection and Home Assistant worker congestion.
+- Added regression tests and an isolated 100,000-event HTTP API benchmark; no history deletions, database migrations, or gate-control changes.
+
 ## 0.20.49 (2026-12-18)
 
 - Prevent overlapping pending access-request polls and journal summary requests under slow API responses.
