@@ -1,5 +1,11 @@
 # История изменений
 
+## 0.20.57 (2026-12-19)
+
+- Batch request listing uses one SQL item query instead of up to 50.
+- Read-only SQLite connection avoids holding the global writer lock.
+- Response fields and permissions unchanged.
+
 ## 0.20.56 (2026-12-18)
 
 - Compact unrecognized crossing rows with journal-sized clickable thumbnails.
