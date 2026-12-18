@@ -1,5 +1,11 @@
 # История изменений
 
+## 0.20.49 (2026-12-18)
+
+- Prevent overlapping pending access-request polls and journal summary requests under slow API responses.
+- Journal polling renders the latest page without waiting for the summary aggregation.
+- Log SQLite reader admission and writer-lock waits exceeding one second, without personal data.
+
 ## 0.20.48 (2026-12-18)
 
 - Журнал показывает первую страницу проездов, не ожидая тяжёлого расчёта общей статистики; счётчики обновляются отдельно.
