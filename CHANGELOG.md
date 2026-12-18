@@ -1,5 +1,12 @@
 # История изменений
 
+## 0.20.51 (2026-12-18)
+
+- Real Home Assistant Ingress/Chrome Playwright measurement: journal 30 events, events API 72–79 ms, thumbnail previews 66–134 ms (6–7 KB). One initial pass list request took ~7.2 s, unrelated to photo transfers.
+- Preview lists load only small local thumbnails, never the full-resolution original; externally linked photos show a placeholder until clicked.
+- New snapshots generate cached 320x180 thumbnails in background, with no delay to access decisions; full originals are retained.
+- Added thumbnail generation and cache regression tests; no history deletions, database migrations, or gate-control changes.
+
 ## 0.20.50 (2026-12-18)
 
 - Removed the per-request SQLite write and global writer serialization from HA Ingress and local authentication; permissions still come from the database on every request.
