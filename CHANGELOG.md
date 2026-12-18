@@ -1,5 +1,11 @@
 # История изменений
 
+## 0.20.54 (2026-12-18)
+
+- Access-request report uses bounded read-only WAL connections rather than holding the SQLite writer lock.
+- Indexed event lookups replace the report's expensive event fan-out join.
+- Adds events(pass_id, allowed) index; existing access rules and gate operations are unchanged.
+
 ## 0.20.53 (2026-12-18)
 
 - Checkpoint preview now counts eligible passes without constructing full CSV/XLSX export rows or request provenance.
