@@ -1,5 +1,10 @@
 # История изменений
 
+## 0.20.56 (2026-12-18)
+
+- Compact unrecognized crossing rows with journal-sized clickable thumbnails.
+- Correction fields expand on demand; mobile layout remains supported.
+
 ## 0.20.55 (2026-12-18)
 
 - Opt-in startup profiling via ?autopass_profile=1 records timing of JavaScript initialization, session, permissions, first view and overlay dismissal.
