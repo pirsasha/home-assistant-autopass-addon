@@ -1,5 +1,10 @@
 # История изменений
 
+## 0.20.58 (2026-12-19)
+
+- Fix missing journal thumbnails when switching dates rapidly: release stale image slots and discard detached queued images.
+- Preserve full-resolution photo viewer on thumbnail click.
+
 ## 0.20.57 (2026-12-19)
 
 - Batch request listing uses one SQL item query instead of up to 50.
