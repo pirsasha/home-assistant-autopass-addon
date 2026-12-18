@@ -1,5 +1,12 @@
 # История изменений
 
+## 0.20.53 (2026-12-18)
+
+- Checkpoint preview now counts eligible passes without constructing full CSV/XLSX export rows or request provenance.
+- Isolated 10,000-pass benchmark: count 42-51 ms, matching the complete checkpoint export result.
+- Refreshed checkpoint service-worker cache and static JS/CSS version keys.
+- No changes to gate-control decisions, stored data or photo retention.
+
 ## 0.20.52 (2026-12-18)
 
 - Faster pass listing and search with indexed request-plate lookups, avoiding global request-statistics aggregation.
