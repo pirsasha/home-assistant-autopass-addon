@@ -1,5 +1,11 @@
 # История изменений
 
+## 0.20.52 (2026-12-18)
+
+- Faster pass listing and search with indexed request-plate lookups, avoiding global request-statistics aggregation.
+- Isolated benchmark: 10,000 passes and 3,000 requests, first page reduced from 2.6-3.5 s to 35-38 ms.
+- No changes to gate-control decisions, stored data or photo retention.
+
 ## 0.20.51 (2026-12-18)
 
 - Real Home Assistant Ingress/Chrome Playwright measurement: journal 30 events, events API 72–79 ms, thumbnail previews 66–134 ms (6–7 KB). One initial pass list request took ~7.2 s, unrelated to photo transfers.
