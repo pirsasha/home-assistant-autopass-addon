@@ -1,5 +1,10 @@
 # История изменений
 
+## 0.20.55 (2026-12-18)
+
+- Opt-in startup profiling via ?autopass_profile=1 records timing of JavaScript initialization, session, permissions, first view and overlay dismissal.
+- Profiling is disabled by default; no gate-control or API behavior changes.
+
 ## 0.20.54 (2026-12-18)
 
 - Access-request report uses bounded read-only WAL connections rather than holding the SQLite writer lock.
