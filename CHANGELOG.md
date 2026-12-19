@@ -1,5 +1,13 @@
 # История изменений
 
+## 0.20.59 (2026-12-19)
+
+- Modularize API routes, workflows and helpers; reduce main.py from 13,223 to 2,971 lines.
+- Fix support-chat attachment handling and legacy permissions audit after refactoring.
+- Preserve Home Assistant ingress and standalone API compatibility.
+- Refresh frontend and checkpoint service-worker cache versions.
+- Verify 245 targeted tests plus 4 subtests and local Docker smoke checks for both runtime modes.
+
 ## 0.20.58 (2026-12-19)
 
 - Fix missing journal thumbnails when switching dates rapidly: release stale image slots and discard detached queued images.
@@ -75,6 +83,11 @@
 - после запуска Home Assistant обслуживание базы откладывается, чтобы не блокировать вход;
 - журнал обновляет только добавленные строки, сводка опрашивается реже, счётчик неопознанных не загружает список фотографий;
 - схема базы, история проездов, настройки и правила управления воротами не изменены.
+
+## 0.20.46 (2026-12-18)
+
+- повторные распознавания одного номера подавляются 180 секунд по умолчанию; старое значение по умолчанию (60 секунд) переносится при первом запуске, другие пользовательские значения сохраняются;
+- фото PX-камер прикрепляется только при совпадении полного кадра и номера по времени и каналу; поздний кадр больше не прикрепляется к произвольному событию.
 
 ## 0.20.45 (2026-12-16)
 

@@ -1,9 +1,113 @@
 # История изменений
 
+## 0.20.59 (2026-12-19)
+
+- Modularize API routes, workflows and helpers; reduce main.py from 13,223 to 2,971 lines.
+- Fix support-chat attachment handling and legacy permissions audit after refactoring.
+- Preserve Home Assistant ingress and standalone API compatibility.
+- Refresh frontend and checkpoint service-worker cache versions.
+- Verify 245 targeted tests plus 4 subtests and local Docker smoke checks for both runtime modes.
+
+## 0.20.58 (2026-12-19)
+
+- Fix missing journal thumbnails when switching dates rapidly: release stale image slots and discard detached queued images.
+- Preserve full-resolution photo viewer on thumbnail click.
+
+## 0.20.57 (2026-12-19)
+
+- Batch request listing uses one SQL item query instead of up to 50.
+- Read-only SQLite connection avoids holding the global writer lock.
+- Response fields and permissions unchanged.
+
+## 0.20.56 (2026-12-18)
+
+- Compact unrecognized crossing rows with journal-sized clickable thumbnails.
+- Correction fields expand on demand; mobile layout remains supported.
+
+## 0.20.55 (2026-12-18)
+
+- Opt-in startup profiling via ?autopass_profile=1 records timing of JavaScript initialization, session, permissions, first view and overlay dismissal.
+- Profiling is disabled by default; no gate-control or API behavior changes.
+
+## 0.20.54 (2026-12-18)
+
+- Access-request report uses bounded read-only WAL connections rather than holding the SQLite writer lock.
+- Indexed event lookups replace the report's expensive event fan-out join.
+- Adds events(pass_id, allowed) index; existing access rules and gate operations are unchanged.
+
+## 0.20.53 (2026-12-18)
+
+- Checkpoint preview now counts eligible passes without constructing full CSV/XLSX export rows or request provenance.
+- Isolated 10,000-pass benchmark: count 42-51 ms, matching the complete checkpoint export result.
+- Refreshed checkpoint service-worker cache and static JS/CSS version keys.
+- No changes to gate-control decisions, stored data or photo retention.
+
+## 0.20.52 (2026-12-18)
+
+- Faster pass listing and search with indexed request-plate lookups, avoiding global request-statistics aggregation.
+- Isolated benchmark: 10,000 passes and 3,000 requests, first page reduced from 2.6-3.5 s to 35-38 ms.
+- No changes to gate-control decisions, stored data or photo retention.
+
+## 0.20.51 (2026-12-18)
+
+- Real Home Assistant Ingress/Chrome Playwright measurement: journal 30 events, events API 72–79 ms, thumbnail previews 66–134 ms (6–7 KB). One initial pass list request took ~7.2 s, unrelated to photo transfers.
+- Preview lists load only small local thumbnails, never the full-resolution original; externally linked photos show a placeholder until clicked.
+- New snapshots generate cached 320x180 thumbnails in background, with no delay to access decisions; full originals are retained.
+- Added thumbnail generation and cache regression tests; no history deletions, database migrations, or gate-control changes.
+
+## 0.20.50 (2026-12-18)
+
+- Removed the per-request SQLite write and global writer serialization from HA Ingress and local authentication; permissions still come from the database on every request.
+- Read-only journal-related requests, passes, applications, and UI preferences no longer wait for the global SQLite writer lock.
+- Journal initially loads 30 events rather than 200; older history remains available by search or Show More.
+- Only near-viewport images are loaded, at most two at a time, reducing browser connection and Home Assistant worker congestion.
+- Added regression tests and an isolated 100,000-event HTTP API benchmark; no history deletions, database migrations, or gate-control changes.
+
+## 0.20.49 (2026-12-18)
+
+- Prevent overlapping pending access-request polls and journal summary requests under slow API responses.
+- Journal polling renders the latest page without waiting for the summary aggregation.
+- Log SQLite reader admission and writer-lock waits exceeding one second, without personal data.
+
+## 0.20.48 (2026-12-18)
+
+- Журнал показывает первую страницу проездов, не ожидая тяжёлого расчёта общей статистики; счётчики обновляются отдельно.
+- Медленные SQL-запросы журнала и сводки (от 1 секунды) отмечаются в журнале приложения без номеров автомобилей и персональных данных.
+- В Home Assistant Ingress не запускаются отдельные PWA-манифест и Service Worker Автопропуска; автономная веб-версия сохраняет PWA.
+- Обновлены версии ресурсов и кэш Service Worker; история проездов, схема базы и управление воротами не изменены.
+
+## 0.20.47 (2026-12-18)
+
+- существенно снижены задержки журнала на большой базе: выборки и сводка не блокируют записи SQLite;
+- автоматические копии создаются через SQLite online-backup без остановки обычных проездов; защита перед восстановлением сохранена;
+- после запуска Home Assistant обслуживание базы откладывается, чтобы не блокировать вход;
+- журнал обновляет только добавленные строки, сводка опрашивается реже, счётчик неопознанных не загружает список фотографий;
+- схема базы, история проездов, настройки и правила управления воротами не изменены.
+
 ## 0.20.46 (2026-12-18)
 
 - повторные распознавания одного номера подавляются 180 секунд по умолчанию; старое значение по умолчанию (60 секунд) переносится при первом запуске, другие пользовательские значения сохраняются;
 - фото PX-камер прикрепляется только при совпадении полного кадра и номера по времени и каналу; поздний кадр больше не прикрепляется к произвольному событию.
+
+## 0.20.45 (2026-12-16)
+
+- добавлено выборочное gzip-сжатие HTML, CSS, JavaScript и JSON;
+- бинарные файлы, снимки, видео и частичные ответы передаются без сжатия;
+- миниатюры фото в журнале загружаются отдельно от оригиналов и кэшируются;
+- WAL настраивается при запуске БД, а выборки заявок используют составной индекс;
+- история заявок связывается с пропуском по ID, даже если номер в старой заявке отличается;
+- исправлена подстановка отсутствующего заявителя и мигание только для новых заявок.
+
+## 0.20.44 (2026-12-15)
+
+- исправлена потеря повторного запроса, если фильтры журнала меняют во время загрузки;
+- ускорена сводка журнала без поиска и добавлен индекс для фильтрации отказов по времени.
+
+## 0.20.43 (2026-12-11)
+
+- неотправленные сообщения поддержки повторяются через 60 секунд без блокировки последующих сообщений;
+- чат показывает причину недоставки; при успешной отправке статус ошибки сбрасывается;
+- накопленная очередь сохраняется при обновлении базы.
 
 ## 0.20.42 (2026-12-09)
 
