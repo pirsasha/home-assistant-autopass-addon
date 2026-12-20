@@ -1,5 +1,13 @@
 # История изменений
 
+## 0.20.60 (2026-12-20)
+
+- Optimize plate history queries and bound background thumbnail and photo queues.
+- Move direct-camera photo persistence outside the gate decision lock.
+- Recover durable queued photos with SQLite event identity checks and disk capacity limits.
+- Publish JPEGs atomically and safely replay completed photo jobs.
+- Verified 815 tests plus 4 subtests, HA/standalone Docker and 24 JPEGs. Real-camera validation remains pending.
+
 ## 0.20.59 (2026-12-19)
 
 - Modularize API routes, workflows and helpers; reduce main.py from 13,223 to 2,971 lines.
